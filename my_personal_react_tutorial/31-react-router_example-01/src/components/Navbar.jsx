@@ -1,11 +1,14 @@
 import {Link} from "react-router";
 
-function Navbar(){
+function Navbar({routes}){
   return <nav className="">
     <ul className="">
-      <Link to={"/user/dashboard"}>Dashboard</Link>
-      <Link to={"/user/my-posts"}>My Posts</Link>
-      <Link to={"/user/create-post"}>Create Post</Link>
+      {" | "}
+      {
+        routes.map(route => {
+          return <Link to={route.path} key={route.pathTitle}>{route.pathTitle}</Link>{" | "}
+        })
+      }
     </ul>
   </nav>
 };

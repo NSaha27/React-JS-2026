@@ -6,6 +6,8 @@ import { LiaCommentSolid } from "react-icons/lia";
 import { FaRegShareFromSquare } from "react-icons/fa6";
 
 import { PostContext } from "../PostContextProvider";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
 function Home() {
   const [ state, dispatch ] = useContext(PostContext);
@@ -24,11 +26,18 @@ function Home() {
     dispatch({type: "COMMENT_A_POST", payload: textInput.comment});
     setTextInput({comment: ""});
   }
+  const routes = [
+    {path: "/", pathTitle: "Home"},
+    {path: "/user/login", pathTitle: "Login / Register"},
+  ];
 
   return (
-    <div className="">
-      <h1 className="">All Posts</h1>
-      <div className="">
+    <div className="container">
+      <header className="">
+        <h1 className="">All Posts</h1>
+        <Navbar routes={routes} />
+      </header>
+      <main className="">
         {state.posts.length === 0 ? (
           <h3 className="">No post is yet added!</h3>
         ) : (
@@ -66,7 +75,8 @@ function Home() {
             </div>;
           })
         )}
-      </div>
+      </main>
+      <Footer />
     </div>
   );
 }

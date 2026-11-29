@@ -1,4 +1,4 @@
-import {useReducer, createContext} from "react";
+import { createContext, useReducer } from "react";
 
 const PostContext = createContext();
 
@@ -90,7 +90,7 @@ const reducer = (curState, action) => {
 const initialState = {
   posts: []
 };
-const PostContextProvider = (children) => {
+const PostContextProvider = ({children}) => {
   const [state, dispatch] = useReducer(reducer, initialState);
 
   return <PostContext.Provider value={{state, dispatch}}>

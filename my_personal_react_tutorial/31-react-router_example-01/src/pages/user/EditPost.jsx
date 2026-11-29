@@ -1,4 +1,5 @@
 import {useContext, useState} from "react";
+import {useLoaderData} from "react-router";
 
 import {PostContext} from "../../PostContextProvider";
 
@@ -8,6 +9,8 @@ function EditPost({postTitle}){
     const postFound = state.posts.find(post => post.title.toLowerCase() === postTitle.toLowerCase());
     return postFound;
   });
+  const postFetched = useLoaderData();
+
   const handleInputChange = (ev) => {
     const {name, value} = ev.target;
     setFormData({...formData, [name]: value});

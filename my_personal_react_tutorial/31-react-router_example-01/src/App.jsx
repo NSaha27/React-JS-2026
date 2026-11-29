@@ -1,10 +1,10 @@
-import {RouterProvider} from "react-router";
-import PostContextProvider from './PostContextProvider'
-import router from './components/Router'
-import './App.css'
+import UserLayout from "./layouts/UserLayout";
+import { RouterProvider } from "react-router/dom";
+import router from './components/Router';
+import './App.css';
+import PostContextProvider from './PostContextProvider';
 
 function App() {
-
   return (
     <>
       <PostContextProvider>
@@ -14,4 +14,4 @@ function App() {
   )
 }
 
-export default App
+export default App;

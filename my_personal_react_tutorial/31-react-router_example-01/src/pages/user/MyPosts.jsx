@@ -1,9 +1,11 @@
 import {useContext} from "react";
+import {useLoaderData} from "react-router";
 
 import {PostContext} from "./PostContextProvider";
 
 function MyPosts() {
   const {state, dispatch} = useContext(PostContext);
+  const myPosts = useLoaderData();
 
   const handlePostDelete = (title) => {
     const option = confirm("Are you sure (y/n)?");
