@@ -14,9 +14,9 @@ function Register(){
   const handleFormSubmit = (ev) => {
     ev.preventDefault();
     try{
-      addUser(formData);
+      const userId = addUser(formData);
       setFormData({name: "", address: "", phone: "", email: "", password: "", confirmPassword: ""});
-      alert("*success! user registered");
+      alert(`*success! user registered, your user Id is "${userId}"`);
       setTimeout(() => {
         navigate("/user/login");
       }, 1000);

@@ -1,9 +1,9 @@
 import { createBrowserRouter } from "react-router-dom";
 
-import Layout from '../layouts/Layout';
+import Layout from "../layouts/Layout";
 import AboutPage from "../pages/About";
 import Dashboard from "../pages/Dashboard";
-import ErrorPage from '../pages/ErrorPage';
+import ErrorPage from "../pages/ErrorPage";
 import HomePage from "../pages/Home";
 import Login from "../pages/Login";
 import Products from "../pages/Products";
@@ -15,42 +15,41 @@ const router = createBrowserRouter([
     element: <Layout />,
     children: [
       {
-        path: "/",
+        
         isindex: true,
         element: <HomePage />,
       },
       {
-        path: "/about",
-        element: <AboutPage />
+        path: "about",
+        element: <AboutPage />,
       },
       {
-        path: "/products",
-        element: <Products />
+        path: "products",
+        element: <Products />,
       },
       {
-        path: "/user",
-        element: <Login />,
+        path: "user",
         children: [
           {
-            path: "/login",
+            path: "login",
             isindex: true,
-            element: <Login />
+            element: <Login />,
           },
           {
-            path: "/register",
-            element: <Register />
+            path: "register",
+            element: <Register />,
           },
           {
-            path: "/dashboard/:userId",
-            element: <Dashboard />
-          }
-        ]
+            path: "dashboard/:userId",
+            element: <Dashboard />,
+          },
+        ],
       },
       {
         path: "*",
         element: <ErrorPage />,
-      }
-    ]
+      },
+    ],
   },
 ]);
 

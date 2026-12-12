@@ -19,12 +19,13 @@ function UserContextProvider({children}){
     if(userFound){
       throw new Error("*user already registered!");
     }
-    const newUser = {...userData, Id: setUserId(users)};
+    const userId = setUserId(users);
+    const newUser = {...userData, Id: userId.toString()};
     setUsers(prev => {
       prev.push(newUser);
       return prev;
     });
-    return true;
+    return userId;
   }
   const findUser = (Id) => {
     const userFound = users.find(user => user.Id === Id);

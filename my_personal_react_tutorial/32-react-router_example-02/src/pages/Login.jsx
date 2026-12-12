@@ -33,7 +33,7 @@ function Login(){
   }
 
   return <div className="">
-    <h2 className="">User Registration</h2>
+    <h2 className="">User Login</h2>
     <div className="">
       <form action="" method="post" onSubmit={handleFormSubmit}>
         <div className=""><label htmlFor="userId" className="">User Id</label><input type="text" name="userId" id="userId" className="" onChange={handleInputChange} /></div>
