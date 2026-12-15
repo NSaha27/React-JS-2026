@@ -15,9 +15,8 @@ const router = createBrowserRouter([
     element: <Layout />,
     children: [
       {
-        
-        isindex: true,
-        element: <HomePage />,
+        index: true,
+        element: <HomePage />
       },
       {
         path: "about",
@@ -25,14 +24,14 @@ const router = createBrowserRouter([
       },
       {
         path: "products",
-        element: <Products />,
+        element: <Products />
       },
       {
         path: "user",
         children: [
           {
             path: "login",
-            isindex: true,
+            index: true,
             element: <Login />,
           },
           {

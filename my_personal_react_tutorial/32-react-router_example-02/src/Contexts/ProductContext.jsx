@@ -11,7 +11,7 @@ function ProductContextProvider({children}){
       return response.json();
     })
     .then(data => {
-      setProducts(data);
+      setProducts(data["products"]);
     })
     .catch(err => {
       console.error("Unable to fetch data, error: " + err.message);
@@ -20,7 +20,7 @@ function ProductContextProvider({children}){
   }, []);
   const findProduct = (sku) => {
     const productFound = products.find(product => product.sku === sku);
-    if(typeof productFound !=== "Object"){
+    if(typeof productFound !== "object"){
       return {};
     }
     return productFound;
@@ -64,6 +64,7 @@ function ProductContextProvider({children}){
       alert("Product details have been updated!");
       return true;
     }catch(err){
+      console.error(err.message);
       alert("Unable to update the product!");
       return false;
     }
@@ -82,6 +83,7 @@ function ProductContextProvider({children}){
       alert("Product has been deleted!");
       return true;
     }catch(err){
+      console.error(err.message);
       alert("Unable to delete the product!");
       return false;
     }

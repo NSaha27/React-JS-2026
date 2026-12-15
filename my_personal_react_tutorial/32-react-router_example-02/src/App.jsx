@@ -1,4 +1,5 @@
 import { RouterProvider } from "react-router-dom";
+import { ProductContextProvider } from "./Contexts/ProductContext";
 import { UserContextProvider } from "./Contexts/UserContext";
 
 import './App.css';
@@ -8,9 +9,11 @@ function App() {
 
   return (
     <>
-      <UserContextProvider>
-        <RouterProvider router={router} />
-      </UserContextProvider>
+      <ProductContextProvider>
+        <UserContextProvider>
+          <RouterProvider router={router} />
+        </UserContextProvider>
+      </ProductContextProvider>
     </>
   )
 }
